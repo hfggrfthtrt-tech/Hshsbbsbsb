@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRAGONBET - AI PREDICTING CONSOLE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #05070B;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #05070B;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+            cursor: pointer;
+        }
+
+        .splash-logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+            object-fit: cover;
+        }
+
+        .click-hint {
+            margin-top: 15px;
+            color: #8A99AD;
+            font-size: 12px;
+        }
+
+        /* Main App */
+        #main-app {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            padding: 15px;
+        }
+
+        .card {
+            background: #090D14;
+            border: 1.5px solid #1E293B;
+            border-radius: 24px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        .logo-box {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            padding: 3px;
+            background: radial-gradient(circle, #00d2ff 0%, #000000 100%);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #FFB800;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-box {
+            width: 100%;
+            height: 50px;
+            background: #0D131D;
+            border: 1px solid #1E293B;
+            border-radius: 12px;
+            padding: 0 15px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            text-align: right;
+        }
+
+        .platform-title {
+            text-align: right;
+            font-size: 13px;
+            color: #CBD5E1;
+            margin-bottom: 10px;
+        }
+
+        .platforms-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .platform-card {
+            flex: 1;
+            background: #0D131D;
+            border: 1px solid #1E293B;
+            border-radius: 12px;
+            padding: 10px 5px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .platform-card.active {
+            border-color: #00D2FF;
+            background: #0A1926;
+            color: #00D2FF;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(90deg, #00D2FF 0%, #8B5CF6 100%);
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Modals */
+        #vip-modal, #loading-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 7, 11, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 15px;
+        }
+
+        .vip-card, .loading-card {
+            background: #0D1117;
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+        }
+
+        .action-btn {
+            width: 100%;
+            height: 45px;
+            background: linear-gradient(90deg, #00D2FF 0%, #8B5CF6 100%);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        /* Dashboard */
+        #dashboard-page {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            padding: 15px;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .vip-profile-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #FFD700;
+        }
+
+        .grid-container {
+            background: #070B12;
+            border: 1px solid #101726;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .grid-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grid-cells { display: flex; gap: 8px; }
+
+        .cell-ball {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #D97706, #78350F);
+            border: 1px solid #B45309;
+        }
+
+        .cell-multiplier { font-size: 11px; color: #FFB800; }
+
+        .dash-btns { display: flex; gap: 10px; }
+        .dash-btns button {
+            flex: 1; height: 45px; border-radius: 10px; border: none; color: #fff; font-weight: bold; cursor: pointer;
+        }
+        .btn-orange { background: #CC6600; }
+        .btn-blue { background: #8B5CF6; }
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen (أضفت إمكانية الضغط عليها للتخطي فوراً) -->
+    <div id="splash-screen" onclick="hideSplash()">
+        <img src="https://i.ibb.co/LD79SsV2/dragon.png" alt="Dragon Logo" class="splash-logo">
+        <div class="click-hint">(اضغط على الشاشة للتخطي)</div>
+    </div>
+
+    <!-- Main Login App -->
+    <div id="main-app">
+        <div class="card">
+            <div class="logo-box">
+                <img src="https://i.ibb.co/LD79SsV2/dragon.png" alt="Dragon Logo">
+            </div>
+            <div class="title">DRAGONBET</div>
+            <div class="subtitle">AI PREDICTING CONSOLE</div>
+
+            <div class="input-group">
+                <input type="text" id="accountId" class="input-box" placeholder="دخل معرف الحساب (Account ID)...">
+            </div>
+
+            <div class="platform-title">اختر منصة اللعب:</div>
+            <div class="platforms-container">
+                <div class="platform-card active" onclick="setPlatform(this, 'MelBet')">MelBet</div>
+                <div class="platform-card" onclick="setPlatform(this, '1xBet')">1xBet</div>
+                <div class="platform-card" onclick="setPlatform(this, 'LineBet')">LineBet</div>
+            </div>
+
+            <button class="login-btn" onclick="openVipModal()">LOGIN</button>
+        </div>
+    </div>
+
+    <!-- VIP Modal -->
+    <div id="vip-modal">
+        <div class="vip-card">
+            <h3 style="color:#FFD700; margin-bottom:10px;">تفعيل حساب الـ VIP</h3>
+            <p style="font-size:12px; color:#ccc; margin-bottom:15px;">قم بالتسجيل بالبروموكود <b>DRAGONBET2026</b> للحصول على التوقعات.</p>
+            <button class="action-btn" onclick="startLoading()">موافق، سأقوم بالتسجيل الآن</button>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal">
+        <div class="loading-card">
+            <h3 style="color:#FFB800; margin-bottom:10px;">فحص الصلاحيات...</h3>
+            <p id="load-status" style="font-size:13px; color:#aaa;">جاري الاتصال بالسيرفرات...</p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-page">
+        <div class="dash-header">
+            <img src="https://i.ibb.co/LD79SsV2/dragon.png" class="vip-profile-img" alt="Profile">
+            <div>
+                <span id="dash-platform-txt" style="color:#FFB800; font-weight:bold; margin-left:10px;">MelBet</span>
+                <span id="dash-id-txt" style="background:#1E293B; padding:5px 10px; border-radius:8px; font-size:12px;">ID: 000000</span>
+            </div>
+        </div>
+
+        <div class="grid-container">
+            <div class="grid-row"><div class="grid-cells"><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div></div><div class="cell-multiplier">x349.68</div></div>
+            <div class="grid-row"><div class="grid-cells"><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div></div><div class="cell-multiplier">x69.93</div></div>
+            <div class="grid-row"><div class="grid-cells"><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div></div><div class="cell-multiplier">x27.97</div></div>
+            <div class="grid-row"><div class="grid-cells"><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div></div><div class="cell-multiplier">x11.18</div></div>
+            <div class="grid-row"><div class="grid-cells"><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div><div class="cell-ball"></div></div><div class="cell-multiplier">x6.71</div></div>
+        </div>
+
+        <div class="dash-btns">
+            <button class="btn-orange">استعادة السيرفر</button>
+            <button class="btn-blue">الدور القادم</button>
+        </div>
+    </div>
+
+    <script>
+        var selectedPlatform = 'MelBet';
+
+        // إخفاء الـ Splash تلقائياً بعد ثانيتين
+        setTimeout(hideSplash, 2000);
+
+        function hideSplash() {
+            var splash = document.getElementById('splash-screen');
+            if(splash) splash.style.display = 'none';
+        }
+
+        function setPlatform(el, name) {
+            var cards = document.querySelectorAll('.platform-card');
+            cards.forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            selectedPlatform = name;
+        }
+
+        function openVipModal() {
+            var id = document.getElementById('accountId').value;
+            if(!id) {
+                alert('الرجاء كتابة الـ Account ID أولاً');
+                return;
+            }
+            document.getElementById('vip-modal').style.display = 'flex';
+        }
+
+        function startLoading() {
+            document.getElementById('vip-modal').style.display = 'none';
+            document.getElementById('loading-modal').style.display = 'flex';
+
+            setTimeout(function() {
+                document.getElementById('load-status').innerText = "تأكيد الحساب...";
+            }, 1000);
+
+            setTimeout(function() {
+                document.getElementById('loading-modal').style.display = 'none';
+                document.getElementById('main-app').style.display = 'none';
+                
+                // تعبئة البيانات في Dashboard
+                document.getElementById('dash-id-txt').innerText = "ID: " + document.getElementById('accountId').value;
+                document.getElementById('dash-platform-txt').innerText = selectedPlatform;
+                
+                document.getElementById('dashboard-page').style.display = 'block';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
